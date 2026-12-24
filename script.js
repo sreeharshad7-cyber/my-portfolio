@@ -13,6 +13,23 @@ navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', 
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('reveal-pending');
+        reveal.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.section').forEach(section => {
+    if (section.getBoundingClientRect().top > window.innerHeight) {
+      section.classList.add('reveal-pending');
+      reveal.observe(section);
+    }
+  });
+}
+
 if ('IntersectionObserver' in window) {
   const links = [...navigation.querySelectorAll('a')];
   const observer = new IntersectionObserver(entries => {

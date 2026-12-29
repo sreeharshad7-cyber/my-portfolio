@@ -17,17 +17,12 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   const reveal = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.remove('reveal-pending');
+        entry.target.classList.add('section-entered');
         reveal.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.section').forEach(section => {
-    if (section.getBoundingClientRect().top > window.innerHeight) {
-      section.classList.add('reveal-pending');
-      reveal.observe(section);
-    }
-  });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.section').forEach(section => reveal.observe(section));
 }
 
 if ('IntersectionObserver' in window) {

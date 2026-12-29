@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sreeharshad A — Computer Science and Engineering portfolio.">
   <title>Sreeharshad A | Portfolio</title>
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (/^#(home|main|about|education|skills|projects|credentials|contact)$/.test(location.hash)) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
